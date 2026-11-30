@@ -103,7 +103,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                 ),
                 const SizedBox(height: 36),
-                Text('Selamat Datang Kembali 👋', style: AppTextStyles.h1),
+                Text('Selamat Datang Kembali', style: AppTextStyles.h1),
                 const SizedBox(height: 8),
                 Text(
                   'Masuk untuk mengelola keuangan dan dompet Anda secara terencana.',

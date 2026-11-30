@@ -216,6 +216,13 @@ class FirebaseAuthService extends AuthService {
   }
 
   @override
+  Future<AuthAccount?> currentSession() async {
+    final user = _auth.currentUser;
+    if (user == null) return null;
+    return _buildAccount(user, fallbackEmail: user.email ?? '');
+  }
+
+  @override
   Future<void> signOut() async {
     try {
       await _auth.signOut();

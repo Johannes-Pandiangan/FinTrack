@@ -12,7 +12,20 @@
           "package_name": "com.marathon.fintrack"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "965232050112-tjo5n007ia4rv2chengkjd4jdescno63.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.marathon.fintrack",
+            "certificate_hash": "742bc13374be559d99fe912b72b953a40cb21030"
+          }
+        },
+        {
+          "client_id": "965232050112-f1bm43ojmotjjsdmjhl4u7e7512u4gp5.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyDfMMpR0O_8n0WCH7kkT6IEjU9bgB8mcWQ"
@@ -20,7 +33,12 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "965232050112-f1bm43ojmotjjsdmjhl4u7e7512u4gp5.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
         }
       }
     }

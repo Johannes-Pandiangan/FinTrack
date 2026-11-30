@@ -186,7 +186,7 @@ class _FinAIScreenState extends State<FinAIScreen> {
               const SizedBox(width: 6),
               Expanded(
                 child: Text(
-                  'FinAI • Asisten Keuangan (berbasis aturan)',
+                  'FinAI • Asisten Keuangan Cerdas',
                   style: AppTextStyles.caption,
                 ),
               ),

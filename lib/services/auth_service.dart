@@ -44,6 +44,9 @@ abstract class AuthService {
 
   /// Keluar dari sesi backend (opsional untuk implementasi lokal).
   Future<void> signOut() async {}
+
+  /// Mengembalikan akun yang masih aktif dari sesi sebelumnya, atau null jika belum login.
+  Future<AuthAccount?> currentSession() async => null;
 }
 
 class _Account {

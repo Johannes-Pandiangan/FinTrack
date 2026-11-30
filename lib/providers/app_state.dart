@@ -81,6 +81,14 @@ class AppState extends ChangeNotifier {
       rememberedId = p.getString(_kRemember);
     }
     _pin.load();
+
+    // Pulihkan sesi login Firebase jika pengguna belum keluar (logout)
+    try {
+      final account = await _auth.currentSession();
+      if (account != null) {
+        await _setAuthenticatedUser(account);
+      }
+    } catch (_) {}
   }
 
   /// Memuat data keuangan milik akun yang sedang login.
@@ -127,21 +135,26 @@ class AppState extends ChangeNotifier {
   bool get usesEmailResetLink => _auth.usesEmailResetLink;
 
   /// true jika berhasil. Melempar exception jika layanan tidak terjangkau.
-  Future<bool> login(String identifier, String password) async {
-    final account = await _auth.login(identifier, password);
-    if (account == null) return false;
-
+  Future<void> _setAuthenticatedUser(AuthAccount account) async {
     final id = account.email;
     final name = _prefs?.getString('$_kNamePrefix$id') ?? account.name;
     _currentUser = id == DummyData.demoEmail
         ? UserModel(
-            id: account.uid ?? DummyData.user.id,
-            name: name,
-            email: DummyData.user.email,
-            phone: DummyData.user.phone,
-          )
+      id: account.uid ?? DummyData.user.id,
+      name: name,
+      email: DummyData.user.email,
+      phone: DummyData.user.phone,
+    )
         : UserModel(id: account.uid ?? 'u_$id', name: name, email: id);
     await _loadLedger(_currentUser!);
+  }
+
+  /// true jika berhasil. Melempar exception jika layanan tidak terjangkau.
+  Future<bool> login(String identifier, String password) async {
+    final account = await _auth.login(identifier, password);
+    if (account == null) return false;
+
+    await _setAuthenticatedUser(account);
     notifyListeners();
     return true;
   }

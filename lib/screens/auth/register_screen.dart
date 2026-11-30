@@ -115,7 +115,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   ),
                 ),
                 const SizedBox(height: 16),
-                Text('Mulai Kelola Keuanganmu 🚀', style: AppTextStyles.h1),
+                Text('Mulai Kelola Keuanganmu', style: AppTextStyles.h1),
                 const SizedBox(height: 8),
                 Text(
                   'Daftar akun gratis dan pantau keuangan dengan FinAI dalam satu ketukan.',
