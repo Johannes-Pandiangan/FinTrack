@@ -1,75 +1,78 @@
 # FinTrack - Financial Intelligence & Tracking
 
-Aplikasi Flutter pencatat keuangan, **dikembangkan dan diuji di Android** pada tahap ini. Semua data disimpan di perangkat (tanpa backend/Firebase). ID aplikasi: `com.marathon.fintrack`.
+**FinTrack** adalah aplikasi pencatat keuangan pribadi berbasis Android yang membantumu memantau pemasukan, pengeluaran, dan saldo dari berbagai dompet dalam satu genggaman yang dilengkapi laporan grafik visual, simulasi anggaran, serta asisten keuangan pintar berbasis AI (**FinAI**).
 
-## Menjalankan
-1. `flutter pub get`
-2. `flutter analyze` dan `flutter test` (pastikan bersih)
-3. `flutter run`
+---
 
-Folder platform lain (iOS, web, desktop) berasal dari template Flutter dan belum diuji. Sebagian fitur (notifikasi lokal, menu Bagikan) dirancang untuk Android.
+## Tentang Aplikasi
 
-Login demo: `fintrack@email.com` / `fintrack123`
+Sering merasa uang cepat habis di pertengahan bulan tetapi bingung dipakai untuk apa saja? **FinTrack** dirancang agar siapa saja mulai dari pelajar, mahasiswa, hingga pekerja bisa mencatat arus kas harian dalam hitungan detik tanpa perlu buku catatan atau tabel yang rumit.
 
-## Kebutuhan (WAJIB dicek sebelum menjalankan)
-- **Flutter 3.44 atau lebih baru** (Dart 3.12+) - cek dengan `flutter --version`, perbarui dengan `flutter upgrade`.
-- **JDK 17 atau lebih baru** dan Android SDK (Android Studio).
-- Build Android memakai Gradle 9.3.1, Android Gradle Plugin 9.1.0, Kotlin 2.4.0 (diunduh otomatis; butuh internet saat build pertama).
+Setiap transaksi yang dicatat otomatis memperbarui saldo dompet, tersimpan aman di cloud per akun, dan langsung diolah menjadi grafik analisis serta saran penghematan yang mudah dipahami.
 
-## Alur kerja tim (Git)
-1. `git clone <url-repo>` lalu `cd fintrack`.
-2. `flutter pub get` (jangan hapus/ubah `pubspec.lock` kecuali menambah paket, lalu commit bersama).
-3. `flutter analyze` dan `flutter test` harus bersih sebelum commit.
-4. Satu fitur = satu branch (contoh: `fitur-laporan`), gabungkan lewat Pull Request. Jangan push langsung ke `main`.
-5. `git pull` lalu `flutter pub get` sebelum mulai bekerja setiap hari.
-6. Jangan commit `android/local.properties`, `.gradle/`, `build/` (sudah ada di `.gitignore`). File itu dibuat otomatis oleh Flutter di tiap komputer.
+---
 
-## Jika error saat build pertama
-- `flutter.sdk not set` / `SDK location not found`: hapus `android/local.properties`, jalankan `flutter pub get` (dibuat ulang otomatis).
-- Error versi Dart/Flutter: jalankan `flutter upgrade`.
-- Error Gradle aneh: `flutter clean` lalu `flutter pub get` dan jalankan ulang.
+## Cara Download & Instal Langsung (Android)
 
-## Untuk yang hanya ingin mencoba
-Gunakan APK: `flutter build apk --release` -> `build/app/outputs/flutter-apk/app-release.apk`.
+Kamu tidak perlu menginstal alat developer apa pun untuk mencoba FinTrack di HP Android:
 
-## Fitur yang berfungsi
-- Catat/ubah/hapus transaksi, saldo dompet otomatis, data tersimpan di perangkat.
-- Dompet: tambah, ubah, hapus (jika belum dipakai transaksi).
-- Laporan mingguan/bulanan/tahunan + simulasi anggaran; Beranda menampilkan laporan & analisis bulan berjalan.
-- Ekspor PDF dan CSV per bulan atau semua data (dibagikan lewat menu Bagikan Android).
-- Pengingat pencatatan: notifikasi jam 20:00 WIB, dilewati jika hari itu sudah ada transaksi. Di HP Xiaomi/Oppo/Vivo, izinkan "Mulai otomatis" dan atur baterai ke "Tanpa batasan".
-- Data keuangan dipisah per akun; akun demo membawa data contoh, akun baru mulai bersih.
-- Kunci PIN, ubah kata sandi, lupa kata sandi.
-- Kategori transaksi bisa dipilih atau diketik sendiri (Kategori Lain).
-- Profil: ubah nama, Tema (terang/gelap), dan Batas Pengeluaran Harian.
-- FinAI sementara berbasis aturan (BUKAN AI sungguhan) yang membaca data transaksi, batas pengeluaran harian, pengingat.
+1. Buka halaman **Releases** repositori ini: **Release v1.0.0 - Aplikasi Fintrack**
+2. Pada bagian **Assets**, klik file **`FinTrack.apk`** untuk mulai mengunduh.
+3. Buka file `FinTrack.apk` yang sudah selesai diunduh di HP Android kamu.
+4. Jika muncul peringatan izin pemasangan dari luar Play Store, pilih **Izinkan dari sumber ini (*Allow from this source*)**, lalu tekan **Instal**.
+5. Setelah terpasang, buka ikon **FinTrack** di layar utama HP kamu dan aplikasi siap untuk digunakan.
 
-## Catatan
-- Kata sandi tidak disimpan permanen; akun Register dan perubahan sandi berlaku selama aplikasi berjalan.
-- Tema Terang/Gelap bisa diganti dari Profil > Tema (pilihan tersimpan di perangkat).
-- Logo ada di `assets/images/` (`logo.png` lengkap, `logo_icon.png` ikon saja). Ganti file ini untuk mengganti logo.
+---
 
-## Ikon aplikasi (launcher icon)
-Setelah `flutter pub get`, jalankan sekali:
+## Tampilan Aplikasi (Screenshots)
 
-    dart run flutter_launcher_icons
+|                  login                   |                   Register                    |                Beranda (Atas)                 |                Beranda (Bawah)                |
+|:----------------------------------------:|:---------------------------------------------:|:---------------------------------------------:|:---------------------------------------------:|
+| ![login.png](docs/screenshots/login.png) |![register.png](docs/screenshots/register.png) |![beranda1.png](docs/screenshots/beranda1.png) |![beranda2.png](docs/screenshots/beranda2.png) |
 
-lalu `flutter run` ulang (jika ikon lama masih tampil, uninstall aplikasinya dulu).
-Untuk mengganti ikon, timpa `assets/icon/app_icon.png` dan `assets/icon/app_icon_foreground.png` (1024x1024), lalu jalankan perintah di atas lagi.
+|                       Catat Transaksi                       |                Daftar Transaksi                 |              Asisten FinAI              |            Profil & Pengaturan            |
+|:-----------------------------------------------------------:|:-----------------------------------------------:|:---------------------------------------:|:-----------------------------------------:|
+|![catat_transaksi.png](docs/screenshots/catat_transaksi.png) |![transaksi.png](docs/screenshots/transaksi.png) |![FinAI.png](docs/screenshots/FinAI.png) |![profil.png](docs/screenshots/profil.png) |
 
-## Arsitektur & rencana ke depan
-Tahap ini hanya frontend. Titik sambung untuk tahap berikutnya sudah disiapkan:
+---
 
-| Kebutuhan | Titik sambung | Yang perlu dilakukan nanti |
-|---|---|---|
-| Backend / database | `FinanceRepository` (`lib/data/repositories/`) | Buat `RemoteFinanceRepository`, berikan ke `AppState(finance: ...)` di `main.dart` |
-| AI sungguhan | `FinAIService` (`lib/services/finai_service.dart`) | Buat implementasi yang memanggil backend/LLM, ganti `RuleBasedFinAIService` di `main.dart` |
-| Login sungguhan | `AuthService` (`lib/services/auth_service.dart`) | Buat implementasi yang memanggil backend (sudah async), simpan token di secure storage, lalu berikan ke `AppState(auth: ...)` |
+## Panduan Singkat Penggunaan
 
-Catatan:
-- Seluruh tanggal "hari ini" dibaca dari `AppClock` (`lib/core/utils/app_clock.dart`), bukan tanggal tetap. Data contoh (`dummy_data.dart`) dibuat relatif terhadap hari ini.
-- Nama kategori ada di `lib/core/constants/app_categories.dart`.
-- Transaksi dan dompet disimpan bersamaan dalam satu key (`ft_finance_v2`); data format lama dimigrasi otomatis. Jika data rusak, salinannya disimpan di `ft_finance_corrupt_backup`.
-- Data di perangkat belum dipisah per akun; ini akan tertangani saat ada backend.
+1. **Buat Akun atau Masuk**
+    - Buka FinTrack, tekan **Daftar** untuk membuat akun baru dengan nama, email, dan kata sandi (minimal 6 karakter), lalu **Masuk**.
+    - Kamu cukup login sekali; saat aplikasi ditutup dan dibuka kembali, sesi akun akan tetap aktif sampai kamu menekan **Keluar dari Akun** di menu Profil.
+2. **Atur Dompet Sumber Dana**
+    - Buka menu **Dompet** dari Beranda untuk menambahkan dompet baru (Tunai, Bank, atau E-Wallet) beserta saldo awalnya.
+3. **Catat Pemasukan & Pengeluaran**
+    - Tekan tombol **`+`** berwarna hijau di bagian tengah bawah layar.
+    - Pilih jenis (**Pengeluaran** atau **Pemasukan**), isi nominal, judul, kategori, sumber dompet, dan catatan opsional, lalu tekan **Simpan**.
+4. **Pantau Laporan & Coba Simulasi Anggaran**
+    - Buka menu **Laporan** untuk melihat grafik arus kas mingguan, bulanan, atau tahunan.
+    - Tekan **Simulasi Anggaran** lalu geser slider (0–40%) untuk melihat berapa rupiah yang bisa kamu hemat jika menekan pengeluaran fleksibel.
+5. **Tanya Asisten FinAI**
+    - Buka tab **FinAI**, lalu ketik pertanyaan seputar keuanganmu (contoh: *"Bagaimana kondisi pengeluaranku bulan ini?"*, *"Kalau mau beli laptop 10 juta butuh berapa bulan?"*, atau *"Pasang batas harian 150rb"*).
+6. **Ekspor Data & Atur Keamanan**
+    - Buka tab **Profil** untuk mengekspor laporan ke **PDF/CSV**, mengaktifkan **Pengingat jam 20:00 WIB**, mengganti **Tema Gelap**, atau menyalakan **Kunci PIN**.
 
-Pembagian tanggung jawab `AppState` (fasad untuk UI): `Ledger` (dompet, transaksi, aturan saldo), `FinanceRepository` (penyimpanan), `AuthService` (akun), `PinService` (kunci PIN).
+---
+
+## Fitur Utama
+
+| Fitur | Kegunaan |
+| :--- | :--- |
+| **Pencatatan Transaksi Cepat** | Tambah, edit, dan hapus pemasukan maupun pengeluaran dengan kategori bawaan atau kategori buatan sendiri (*Kategori Lain*). Saldo dompet otomatis berubah secara *real-time*. |
+| **Multi-Dompet (Sumber Dana)** | Kelola beberapa dompet sekaligus—**Tunai (Cash)**, **Rekening Bank**, dan **E-Wallet**—dengan proteksi agar dompet yang masih memiliki riwayat transaksi tidak terhapus sembarangan. |
+| **FinAI — Asisten Keuangan AI** | Ajak ngobrol asisten pintar berbasis **Google Gemini** yang membaca riwayat transaksimu untuk menganalisis kebiasaan belanja, memberi saran penghematan, menghitung simulasi target pembelian, hingga memasang batas harian lewat chat. |
+| **Laporan Visual & Simulasi Anggaran** | Pantau arus kas **Mingguan, Bulanan, dan Tahunan**, persentase pengeluaran per kategori, serta **Simulasi Anggaran** (pangkas pengeluaran fleksibel 0–40%) untuk melihat kenaikan surplus secara instan. |
+| **Batas Harian & Pengingat 20:00 WIB** | Atur target maksimal pengeluaran harian di Beranda dan aktifkan notifikasi pengingat otomatis setiap pukul **20:00 WIB** yang pintar melewati hari jika kamu sudah mencatat transaksi. |
+| **Ekspor Laporan PDF & CSV** | Unduh dan bagikan rekap keuangan rapi dalam format **PDF** (siap cetak/kirim) atau **CSV** (dapat dibuka di Excel) untuk bulan tertentu maupun seluruh riwayat transaksi. |
+| **Keamanan & Kenyamanan** | Sinkronisasi cloud aman per akun (otomatis tetap login hingga pengguna memilih keluar), fitur **Lupa Kata Sandi** via email, **Kunci PIN** terenkripsi (SHA-256 + salt), serta pilihan **Tema Terang & Gelap**. |
+
+---
+
+## Teknologi yang Digunakan
+
+- **Frontend Mobile**: Flutter & Dart (`Provider` untuk state management)
+- **Autentikasi & Database**: Firebase Authentication & Cloud Firestore
+- **Asisten AI**: Google Gemini (`gemini-3.5-flash-lite`) via Firebase AI Logic & Firebase App Check
+- **Fitur Lokal Perangkat**: `flutter_local_notifications` (pengingat 20:00 WIB), `pdf` & `share_plus` (ekspor PDF/CSV), `crypto` (hash PIN SHA-256 + salt)

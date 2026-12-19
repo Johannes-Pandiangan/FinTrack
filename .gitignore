@@ -55,3 +55,9 @@ android/.gradle/
 android/.kotlin/
 build/
 .idea/
+
+# Konfigurasi & kunci rahasia Android / Firebase
+android/app/google-services.json
+android/key.properties
+android/app/*.jks
+android/app/*.keystore
